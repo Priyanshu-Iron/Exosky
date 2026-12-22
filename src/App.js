@@ -24,9 +24,10 @@ function planetFromAddress(catalog) {
 export default function App() {
   const [catalog, setCatalog] = useState(null);
   const [error, setError] = useState(null);
+  const [megabytes, setMegabytes] = useState(0);
   const load = useCallback(() => {
     setError(null);
-    loadCatalog().then(setCatalog, (e) => setError(e.message));
+    loadCatalog((bytes) => setMegabytes(Math.floor(bytes / 1e6))).then(setCatalog, (e) => setError(e.message));
   }, []);
   useEffect(load, [load]);
 
@@ -39,7 +40,12 @@ export default function App() {
       </main>
     );
   }
-  if (!catalog) return <main className="loading" role="status"><p>Loading the star map…</p></main>;
+  if (!catalog) return (
+    <main className="loading">
+      <p role="status">Loading the star map…</p>
+      <p>{megabytes > 0 ? `${megabytes} MB so far` : 'Connecting'}</p>
+    </main>
+  );
   return <Observatory catalog={catalog} />;
 }
 

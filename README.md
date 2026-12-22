@@ -38,6 +38,8 @@ The files in `public/data` are derived from these and shared under [CC BY-SA 4.0
 
 `npm run data` downloads everything again and rebuilds them, which takes about five minutes. Of roughly 670,000 catalogue stars it keeps those that reach magnitude 6.5, the naked-eye limit, from Earth or at least one known planet. The app needs no server.
 
+The published site loads these files through [jsDelivr](https://www.jsdelivr.com/), which serves them from this repository, and falls back to GitHub Pages. Push data changes before running `npm run deploy`, so the CDN can find them.
+
 ## How accurate is it?
 
 - Star maps are made from Earth and miss faint stars. Skies within about 500 light-years are close to complete. Beyond that stars go missing, and beyond about 3,000 light-years most do. The app says so when it applies.

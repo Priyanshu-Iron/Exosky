@@ -1,5 +1,5 @@
 import { apparentMagnitude, formatNumber, spectralClass, toDirection, toSky, visibleStars } from './astro';
-import { filterPlanets, unpackStars } from './catalog';
+import { filterPlanets, loadFrom, unpackStars } from './catalog';
 import { EMPTY_DRAFT, readDrawings, tapStar, undoTap, writeDrawings } from './drawings';
 import { buildChart, project } from './chart';
 
@@ -39,6 +39,17 @@ describe('astronomy', () => {
 describe('catalogue', () => {
   test('a truncated star file is rejected', () => {
     expect(() => unpackStars(new ArrayBuffer(47), 2)).toThrow('incomplete');
+  });
+  test('data falls back to the second source when the first fails', async () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const parts = [new Uint8Array([1, 2]), new Uint8Array([3])];
+    global.fetch = jest.fn(async (url) => (url.startsWith('cdn')
+      ? { ok: false, status: 503 }
+      : { ok: true, body: { getReader: () => ({ read: async () => ({ done: !parts.length, value: parts.shift() }) }) } }));
+    expect([...new Uint8Array(await loadFrom(['cdn', 'own'], 'f'))]).toEqual([1, 2, 3]);
+    await expect(loadFrom(['cdn'], 'f')).rejects.toThrow('could not be downloaded');
+    warn.mockRestore();
+    delete global.fetch;
   });
   test('packed magnitudes are restored', () => {
     const buffer = new ArrayBuffer(24);

@@ -22,7 +22,7 @@
     "data:fetch": "node scripts/fetch-data.mjs",
     "data:build": "node scripts/build-data.mjs",
     "data": "npm run data:fetch -- --force && npm run data:build",
-    "predeploy": "npm run build",
+    "predeploy": "REACT_APP_DATA_URL=https://cdn.jsdelivr.net/gh/Priyanshu-Iron/Exosky@$(git log -1 --format=%H -- public/data)/public/data npm run build",
     "deploy": "gh-pages -d build -m 'Publish site'"
   },
   "eslintConfig": {
