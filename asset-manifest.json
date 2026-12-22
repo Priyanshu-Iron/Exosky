@@ -1,0 +1,25 @@
+{
+  "files": {
+    "main.css": "/Exosky/static/css/main.359bca00.css",
+    "main.js": "/Exosky/static/js/main.3aca2433.js",
+    "static/media/alegreya-latin-500-italic.woff": "/Exosky/static/media/alegreya-latin-500-italic.a95e9a379773c704f5e9.woff",
+    "static/media/alegreya-latin-500-normal.woff": "/Exosky/static/media/alegreya-latin-500-normal.e4d6c64531e832902965.woff",
+    "static/media/alegreya-latin-400-italic.woff": "/Exosky/static/media/alegreya-latin-400-italic.72751651128482da6b93.woff",
+    "static/media/alegreya-latin-500-italic.woff2": "/Exosky/static/media/alegreya-latin-500-italic.3a27f96a7eb43978768c.woff2",
+    "static/media/alegreya-latin-500-normal.woff2": "/Exosky/static/media/alegreya-latin-500-normal.d7ce0f591f341b40523a.woff2",
+    "static/media/alegreya-sans-latin-700-normal.woff2": "/Exosky/static/media/alegreya-sans-latin-700-normal.3cd92fd5ae6acf27b1cd.woff2",
+    "static/media/alegreya-sans-latin-500-normal.woff2": "/Exosky/static/media/alegreya-sans-latin-500-normal.c8d58c05307b32af3d48.woff2",
+    "static/media/alegreya-sans-latin-400-normal.woff2": "/Exosky/static/media/alegreya-sans-latin-400-normal.2e7dcb019a42854755cc.woff2",
+    "static/media/alegreya-latin-400-italic.woff2": "/Exosky/static/media/alegreya-latin-400-italic.bb134b1fb11f1f59af3b.woff2",
+    "static/media/alegreya-sans-latin-500-normal.woff": "/Exosky/static/media/alegreya-sans-latin-500-normal.e271625fb33b9d6a1aab.woff",
+    "static/media/alegreya-sans-latin-700-normal.woff": "/Exosky/static/media/alegreya-sans-latin-700-normal.0f84848cddc68a1283cf.woff",
+    "static/media/alegreya-sans-latin-400-normal.woff": "/Exosky/static/media/alegreya-sans-latin-400-normal.8f60750f7ec8deb6aa0b.woff",
+    "index.html": "/Exosky/index.html",
+    "main.359bca00.css.map": "/Exosky/static/css/main.359bca00.css.map",
+    "main.3aca2433.js.map": "/Exosky/static/js/main.3aca2433.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.359bca00.css",
+    "static/js/main.3aca2433.js"
+  ]
+}
