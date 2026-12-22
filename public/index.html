@@ -8,9 +8,11 @@
     <meta name="description" content="See the night sky from thousands of real planets around other stars, then draw your own constellations." />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>Exosky</title>
+    <style>body { background: #0f1540; }</style>
   </head>
   <body>
     <noscript>Exosky needs JavaScript to draw the sky.</noscript>
-    <div id="root"></div>
+    <!-- Shown until the app's code arrives, which can take a while on slow connections. -->
+    <div id="root"><p style="margin:0;padding:40vh 24px 0;text-align:center;color:#dde5f3;font:20px sans-serif">Loading Exosky…</p></div>
   </body>
 </html>
