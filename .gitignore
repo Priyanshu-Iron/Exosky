@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# downloaded catalogues (rebuild with npm run data)
+/data/raw

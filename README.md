@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Exosky
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+See the night sky from thousands of real planets around other stars, draw your own constellations, and save or print a star chart.
 
-## Available Scripts
+**Open it: https://priyanshu-iron.github.io/Exosky/**
 
-In the project directory, you can run:
+## What it does
 
-### `npm start`
+- Choose from every confirmed exoplanet with a known distance. Search by name, or filter by size, distance and star type.
+- Travel there and watch the stars shift as your viewpoint moves.
+- Tap a star for its name, type, distance and brightness, both there and from Earth.
+- See how Earth's constellations are pulled out of shape, and find our own Sun.
+- Draw and name constellations. They are kept in your browser, separately for each planet.
+- Save the view as a PNG, or save or print a chart of the whole sky.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Drag to look around and scroll or pinch to zoom. With a keyboard, use the arrow keys, `+`, `-` and Enter.
+Links include the planet, so you can share one: `https://priyanshu-iron.github.io/Exosky/#Kepler-186%20f`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Run it
 
-### `npm test`
+```
+npm install
+npm start         # http://localhost:3000/Exosky
+npm test
+npm run deploy    # build and publish to GitHub Pages
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Data
 
-### `npm run build`
+| Source | Used for |
+| --- | --- |
+| [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) (`pscomppars`) | Planets |
+| [ESA Gaia DR3](https://www.cosmos.esa.int/gaia) | Star distances, and stars that look bright from elsewhere |
+| [HYG 4.4](https://codeberg.org/astronexus/hyg) (CC BY-SA 4.0) | Bright stars and star names |
+| [Stellarium](https://stellarium.org/) modern sky culture (CC BY-SA 4.0) | Constellation lines |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The files in `public/data` are derived from these and shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+`npm run data` downloads everything again and rebuilds them, which takes about five minutes. Of roughly 670,000 catalogue stars it keeps those that reach magnitude 6.5, the naked-eye limit, from Earth or at least one known planet. The app needs no server.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How accurate is it?
 
-### `npm run eject`
+- Star maps are made from Earth and miss faint stars. Skies within about 500 light-years are close to complete. Beyond that stars go missing, and beyond about 3,000 light-years most do. The app says so when it applies.
+- Dust between the stars is ignored.
+- The planet's own sun is left out, as if it were night. Very close companion stars are left out with it.
+- Nobody knows how these planets are tilted, so the sky is drawn with Earth's north up.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Code
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `scripts/`: download and build the data
+- `src/lib/astro.js`: positions, brightness and colour
+- `src/lib/skyEngine.js`: Three.js rendering and input
+- `src/lib/chart.js`: the printable chart
+- `src/components/`: the interface
