@@ -4,6 +4,8 @@ See the night sky from thousands of real planets around other stars, draw your o
 
 **Open it: https://priyanshu-iron.github.io/Exosky/**
 
+![The night sky from TRAPPIST-1 e, with our own Sun circled among the stars](docs/screenshot.png)
+
 ## What it does
 
 - Choose from every confirmed exoplanet with a known distance. Search by name, or filter by size, distance and star type.
@@ -17,6 +19,8 @@ Drag to look around and scroll or pinch to zoom. With a keyboard, use the arrow 
 Links include the planet, so you can share one: `https://priyanshu-iron.github.io/Exosky/#Kepler-186%20f`
 
 ## Run it
+
+Built with React and Three.js. You need Node.js 20 or newer.
 
 ```
 npm install
